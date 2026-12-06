@@ -1,17 +1,21 @@
-# Most Complex Python & Database Code
+# Complex Code Links (Problem Statement 1)
 
-## Most Complex Python Code
-Link: https://github.com/harshNB2401/Automated-Market-Trend-And-Data-Harvesting-Pipeline
+## 1. Most Complex Python Code
+- **Link:** https://github.com/harshNB2401/Automated-Market-Trend-And-Data-Harvesting-Pipeline
+- **Key Files:** `src/scraper.py`, `src/browser.py`, `src/parser.py`, `src/main.py`, `tests/`
 
-Why it was tricky to build:
-- Dynamic web pages and network calls fail unpredictably, so I had to split browser setup, scraping, parsing, and output writing into separate files instead of keeping everything in one script.
-- Parsing engagement text like "1.2K" or missing fields without crashing the whole run took defensive checks and fallback selectors.
-- Keeping credentials and session data out of Git while still making the script easy to run locally required env-based config and careful `.gitignore` rules.
+### Why It Was Tricky to Build
+- Dynamic web pages and network requests fail unpredictably, so I split browser setup, scraping, parsing, and output export into separate modules rather than keeping everything in one script.
+- Parsing abbreviated engagement counts (like `"1.2K"` or `"2.5M"`) and handling missing fields without crashing required defensive checks and fallback XPath/JS selectors.
+- Managing persistent session cookies and credentials safely via `.env` variables while keeping unit tests fast with `unittest` mocks took careful isolation.
 
-## Most Complex Database Code
-Link: https://github.com/harshNB2401/<your-repo-or-sql-file-link>
+---
 
-Why it was tricky to build:
-- Designing tables with proper primary/unique keys and types so repeated runs don't create duplicate or broken records.
-- Using parameterized queries and transactions so bad or special-character inputs don't corrupt the database or fail mid-batch.
-- Writing clear queries/filters to pull only the exact records needed without messy post-processing.
+## 2. Most Complex Database Code
+- **Link:** https://github.com/harshNB2401/Web-Application-Penetration-Testing-Automated-Vulnerability-Assessment-Tool
+- **Key Files:** `database/schema.sql`, `database/db_manager.py`, `database/analytics_queries.sql`
+
+### Why It Was Tricky to Build
+- Instead of storing scan outputs in flat files, I normalized the telemetry across 4 related tables (`targets`, `scan_sessions`, `findings`, `remediation_logs`) in 3NF with strict `FOREIGN KEY` and `CHECK` constraints.
+- Writing `db_manager.py` to parse category-based scanner reports inside atomic transactions (`with self.conn:`) and parameterized queries ensured failed runs roll back without corrupting data.
+- Building analytical SQL queries using `LEFT JOIN` + `HAVING`, `RANK() OVER (PARTITION BY ...)` window functions, and `WITH` CTEs to calculate Mean Time to Remediate (MTTR) required careful timestamp and aggregation logic.
