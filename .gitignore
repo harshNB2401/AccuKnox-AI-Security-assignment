@@ -1,0 +1,12 @@
+# Virtual environments
+venv/
+.venv/
+env/
+*venv*/
+assignment_1/*venv*/
+assignment_1/data_eng_*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.DS_Store
