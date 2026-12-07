@@ -13,9 +13,9 @@ This repository contains my solutions, documented assumptions, and code links fo
 3. **CSV Import to SQLite (`assignment_1_data_eng/csv_to_sqlite.py`)**  
    Reads user records from `sample_users.csv`, validates email formatting, and inserts clean records into SQLite (`users.db`).
 4. **Most Complex Python Code**  
-   [Automated Market Trend & Data Harvesting Pipeline](https://github.com) — Modular Selenium and Pandas harvesting pipeline with session persistence, fallback selectors, and `unittest` mocks.
+   [Automated Market Trend & Data Harvesting Pipeline](https://github.com/harshNB2401/Automated-Market-Trend-And-Data-Harvesting-Pipeline) — Modular Selenium and Pandas harvesting pipeline with session persistence, fallback selectors, and `unittest` mocks.
 5. **Most Complex Database Code**  
-   [Web Pentest 3NF Relational Telemetry Module](https://github.com) — Normalized 3NF SQLite schema with atomic JSON ingestion, composite indexes, `RANK()` window functions, and MTTR CTE queries.
+   [Web Pentest 3NF Relational Telemetry Module](https://github.com/harshNB2401/Web-Application-Penetration-Testing-Automated-Vulnerability-Assessment-Tool) — Normalized 3NF SQLite schema with atomic JSON ingestion, composite indexes, `RANK()` window functions, and MTTR CTE queries.
 
 *(See `ASSUMPTIONS.md` and `assignment_1_data_eng/complexity_pointers.md` for full notes and assumptions.)*
 
